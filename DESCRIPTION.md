@@ -1,1 +1,1 @@
-Manuscript and reproducibility scaffold for uncertainty-aware safe-RL action authorization.
+Manuscript and experiment-protocol scaffold for Gaussian uncertainty-based action gating in scalar control.

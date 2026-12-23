@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Bayesian Safe RL — Research Manuscript"
+title: "Gaussian Uncertainty-Based Action Gating for Scalar Control — Research Manuscript"
 type: software
 authors:
   - family-names: "Ali"

@@ -1,3 +1,5 @@
 # Abstract
 
-The proposed direction separates prediction from authorization. A transition estimate is represented by a central prediction and uncertainty radius; action authorization uses the resulting interval to distinguish confident allowance, verification-required cases, and blocking. The current lab is deliberately minimal and is intended as a foundation for richer probabilistic dynamics and formal safety analysis.
+This manuscript studies a scalar Gaussian uncertainty model as an input to a three-way action gate. The companion prototype implements a Normal-Normal posterior update and an interval-based ALLOW, VERIFY or BLOCK heuristic. It does not implement sequential reinforcement learning, calibrated operational risk, or a formal safety certificate.
+
+**Status:** manuscript in preparation; no empirical safety or calibration results are claimed.

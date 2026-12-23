@@ -1,4 +1,4 @@
-# Bayesian Linear Models as Priors for Safe Reinforcement Learning in Robotics
+# Gaussian Uncertainty-Based Action Gating for Scalar Control
 
 **Status: manuscript in preparation; not submitted or published.**
 
