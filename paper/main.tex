@@ -8,7 +8,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-This work examines a scalar Normal--Normal posterior as an input to a conservative three-way action gate. The companion prototype implements conjugate posterior updates and an interval-based ALLOW, VERIFY, or BLOCK heuristic. It now also provides held-out empirical interval-coverage diagnostics, Wilson score intervals for the observed coverage proportion, interval-width summaries, and lower/upper miss counts. These are descriptive diagnostics, not evidence that the assumed posterior model is calibrated. No synthetic experiment sweep has yet been completed for this manuscript, and no sequential reinforcement-learning algorithm, calibrated operational risk model, or formal safety certificate is claimed.
+This work examines a scalar Normal--Normal posterior as an input to a conservative three-way action gate. The companion prototype implements conjugate posterior updates and an interval-based ALLOW, VERIFY, or BLOCK heuristic. It now also provides held-out empirical interval-coverage diagnostics, Wilson score intervals for the observed coverage proportion, interval-width summaries, and lower/upper miss counts. These are descriptive diagnostics, not evidence that the assumed posterior model is calibrated. A 30-seed synthetic prior-misspecification experiment has now been executed. It is a controlled scalar calibration diagnostic, not an operational risk validation. No sequential reinforcement-learning algorithm, calibrated operational risk model, or formal safety certificate is claimed.
 \end{abstract}
 \section{Motivation}
 Safe reinforcement learning treats constraints on learning and deployment as part of the problem, not merely as a reward penalty \cite{garcia2015safe,berkenkamp2017safe}. Continuous-control RL provides a broader optimization and control perspective \cite{recht2019tour}; the present implementation is narrower and does not train a policy. An autonomous controller should not treat a point prediction as certainty. When uncertainty overlaps a decision threshold, gathering evidence or requesting review may be preferable to immediate action.
@@ -29,7 +29,27 @@ How does interval gating compare with point-estimate thresholding and fixed-marg
 A complete study must freeze prior configurations, likelihood assumptions, observation-noise levels, thresholds, and held-out data generation before evaluation. Compare point estimates, fixed-margin thresholds, and posterior intervals on paired cases. Report false-allow, false-block, verification, empirical coverage, interval width, and decision cost. Use multiple independent seeds and retain all miss cases.
 
 \section{Results and evidence status}
-The posterior update, three-way gate, and descriptive interval-coverage utility are implemented. A preregistered synthetic evaluation sweep and empirical calibration results have not yet been produced; no empirical safety or calibration claim is made.
+The posterior update, three-way gate, and interval-coverage utility are implemented. A fixed 30-seed synthetic experiment evaluates 6,000 posterior intervals under each of three prior configurations. The correctly centered broad prior achieves 95.55% empirical coverage; a mildly misspecified broad prior achieves 94.97%; an overconfident misspecified prior achieves 0%. The latter's intervals all lie below the true parameter. These are empirical results under the declared Normal--Normal simulation, not operational calibration.
+
+\section{Synthetic prior-misspecification experiment}
+A fixed experiment uses 30 seeds and 200 independent posterior cases per seed and prior configuration, for 6,000 intervals per configuration. The true scalar parameter is $\theta=0.5$, observation variance is $0.25$, and each case contains eight Gaussian observations. The nominal interval multiplier is $z=1.96$. The action threshold is $\tau=0.4$, so the true parameter lies above the action limit. The prior configurations are a correctly centered broad prior $(\mu_0=0.5,\sigma_0^2=1)$, a mildly misspecified broad prior $(\mu_0=-0.5,\sigma_0^2=1)$, and an overconfident misspecified prior $(\mu_0=-1,\sigma_0^2=0.02)$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Prior configuration & Empirical coverage & Wilson 95\% interval & Mean interval width \\
+\midrule
+Correctly centered, broad & 0.9555 & [0.9500, 0.9604] & 0.6824 \\
+Mildly misspecified, broad & 0.9497 & [0.9438, 0.9549] & 0.6824 \\
+Overconfident, misspecified & 0.0000 & [0.0000, 0.00064] & 0.4329 \\
+\bottomrule
+\end{tabular}
+\caption{Held-out empirical coverage of nominal 95\% posterior intervals across 6,000 synthetic cases per prior configuration.}
+\label{tab:coverage}
+\end{table}
+
+The correctly centered and mildly misspecified broad priors attain empirical coverage close to the nominal 95\% level in this experiment. The overconfident misspecified prior covers none of the true values: all 6,000 true parameters lie above their posterior intervals. The narrower interval is therefore misleading rather than informative. The result is a concrete failure mode for uncertainty gates that trust a posterior interval without validating prior and likelihood assumptions. The Wilson interval quantifies sampling uncertainty conditional on the synthetic cases; it does not establish model validity or external calibration.
 
 \section{Limitations}
 The model is scalar, assumes known observation variance, and does not represent sequential state transitions, policy learning, correlated observations, or adversarial dynamics. The coverage interval is conditional on the supplied evaluation cases and cannot validate the assumed Bayesian model. A credible interval is not a safety certificate.
