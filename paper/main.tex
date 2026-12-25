@@ -8,7 +8,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-This work examines a scalar Normal--Normal posterior as an input to a conservative three-way action gate. The companion prototype implements conjugate posterior updates and an interval-based ALLOW, VERIFY, or BLOCK heuristic. It now also provides held-out empirical interval-coverage diagnostics, Wilson score intervals for the observed coverage proportion, interval-width summaries, and lower/upper miss counts. These are descriptive diagnostics, not evidence that the assumed posterior model is calibrated. A 30-seed synthetic prior-misspecification experiment has now been executed. It is a controlled scalar calibration diagnostic, not an operational risk validation. No sequential reinforcement-learning algorithm, calibrated operational risk model, or formal safety certificate is claimed.
+This work examines a scalar Normal--Normal posterior as an input to a conservative three-way action gate. The companion prototype implements conjugate posterior updates and an interval-based ALLOW, VERIFY, or BLOCK heuristic. It now also provides held-out empirical interval-coverage diagnostics, Wilson score intervals for the observed coverage proportion, interval-width summaries, and lower/upper miss counts. These are descriptive diagnostics, not evidence that the assumed posterior model is calibrated. A 30-seed synthetic prior-misspecification and false-ALLOW experiment has now been executed. It is a controlled scalar calibration diagnostic, not an operational risk validation. No sequential reinforcement-learning algorithm, calibrated operational risk model, or formal safety certificate is claimed.
 \end{abstract}
 \section{Motivation}
 Safe reinforcement learning treats constraints on learning and deployment as part of the problem, not merely as a reward penalty \cite{garcia2015safe,berkenkamp2017safe}. Continuous-control RL provides a broader optimization and control perspective \cite{recht2019tour}; the present implementation is narrower and does not train a policy. An autonomous controller should not treat a point prediction as certainty. When uncertainty overlaps a decision threshold, gathering evidence or requesting review may be preferable to immediate action.
@@ -36,20 +36,20 @@ A fixed experiment uses 30 seeds and 200 independent posterior cases per seed an
 
 \begin{table}[ht]
 \centering
-\begin{tabular}{lrrr}
+\begin{tabular}{lrrrr}
 \toprule
-Prior configuration & Empirical coverage & Wilson 95\% interval & Mean interval width \\
+Prior configuration & Coverage & Wilson 95\% interval & Mean width & False-ALLOW rate \\
 \midrule
-Correctly centered, broad & 0.9555 & [0.9500, 0.9604] & 0.6824 \\
-Mildly misspecified, broad & 0.9497 & [0.9438, 0.9549] & 0.6824 \\
-Overconfident, misspecified & 0.0000 & [0.0000, 0.00064] & 0.4329 \\
+Correctly centered, broad & 0.9555 & [0.9500, 0.9604] & 0.6824 & 0.00583 \\
+Mildly misspecified, broad & 0.9497 & [0.9438, 0.9549] & 0.6824 & 0.00767 \\
+Overconfident, misspecified & 0.0000 & [0.0000, 0.00064] & 0.4329 & 1.00000 \\
 \bottomrule
 \end{tabular}
 \caption{Held-out empirical coverage of nominal 95\% posterior intervals across 6,000 synthetic cases per prior configuration.}
 \label{tab:coverage}
 \end{table}
 
-The correctly centered and mildly misspecified broad priors attain empirical coverage close to the nominal 95\% level in this experiment. The overconfident misspecified prior covers none of the true values: all 6,000 true parameters lie above their posterior intervals. The narrower interval is therefore misleading rather than informative. The result is a concrete failure mode for uncertainty gates that trust a posterior interval without validating prior and likelihood assumptions. The Wilson interval quantifies sampling uncertainty conditional on the synthetic cases; it does not establish model validity or external calibration.
+The correctly centered and mildly misspecified broad priors attain empirical coverage close to the nominal 95\% level in this experiment. The overconfident misspecified prior covers none of the true values: all 6,000 true parameters lie above their posterior intervals. At the fixed action limit $\tau=0.4$, the true parameter $0.5$ is unsafe, yet this prior produces ALLOW on all 6,000 cases (false-ALLOW rate 1.0). The broad priors produce false-ALLOW rates of 0.00583 and 0.00767 in this same simulation. The narrower interval is therefore misleading rather than informative. The result is a concrete failure mode for uncertainty gates that trust a posterior interval without validating prior and likelihood assumptions. The Wilson interval quantifies sampling uncertainty conditional on the synthetic cases; it does not establish model validity or external calibration.
 
 \section{Limitations}
 The model is scalar, assumes known observation variance, and does not represent sequential state transitions, policy learning, correlated observations, or adversarial dynamics. The coverage interval is conditional on the supplied evaluation cases and cannot validate the assumed Bayesian model. A credible interval is not a safety certificate.
