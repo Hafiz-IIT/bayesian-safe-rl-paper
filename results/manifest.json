@@ -3,6 +3,22 @@
   "status": "not_run",
   "results_available": false,
   "data_type": "synthetic_scalar_hazard_observations",
-  "required_metrics": ["false_allow_rate", "false_block_rate", "verification_rate", "interval_coverage", "calibration_error"],
-  "notes": "Scalar Normal-Normal posterior heuristic only; not a complete Bayesian RL system."
+  "required_metrics": [
+    "false_allow_rate",
+    "false_block_rate",
+    "verification_rate",
+    "interval_coverage",
+    "calibration_error"
+  ],
+  "notes": [
+    "Scalar Gaussian posterior heuristic only.",
+    "Coverage helper is implemented but no preregistered evaluation sweep has been run.",
+    "Wilson interval quantifies sampling uncertainty conditional on supplied cases; it does not establish posterior calibration.",
+    "No sequential RL, operational validation, or formal safety guarantee."
+  ],
+  "implemented_methods": [
+    "normal_normal_scalar_posterior_update",
+    "interval_allow_verify_block_gate",
+    "held_out_interval_coverage_wilson_diagnostic"
+  ]
 }
