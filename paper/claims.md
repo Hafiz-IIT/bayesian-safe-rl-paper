@@ -10,3 +10,7 @@
 | Operational false-safe rate is measured | Not established | No operational dataset |
 | Formal safety certificate is provided | Not claimed | Interval heuristic only |
 | Peer-reviewed publication or arXiv submission | No | Manuscript in preparation |
+
+| 30-seed prior-misspecification coverage experiment executed | Reproduced synthetic result | 6,000 cases per prior configuration; scalar Normal--Normal assumptions only |
+| Overconfident misspecified prior can yield zero empirical coverage in this declared setup | Demonstrated in synthetic experiment | Not an estimate of operational false-safe prevalence |
+| Posterior intervals are calibrated for real operational risks | Not established | No real-world calibration dataset |
