@@ -2,31 +2,41 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage{hyperref}
-\title{Bayesian Uncertainty Gates for Conservative Action Authorization: A Scalar Prototype}
+\title{Scalar Bayesian Uncertainty Gates: Posterior Intervals, Abstention, and Coverage Diagnostics}
 \author{Syed Hafiz Ali}
 \date{Research manuscript in preparation}
 \begin{document}
 \maketitle
 \begin{abstract}
-This manuscript specifies a research direction for using uncertainty-aware Bayesian estimates to inform intervention decisions in autonomous control. The companion implementation currently demonstrates a scalar Normal--Normal posterior update and interval-based ALLOW, VERIFY, or BLOCK gate. It is not a complete Bayesian reinforcement-learning algorithm and provides no formal safety guarantee.
+This work examines a scalar Normal--Normal posterior as an input to a conservative three-way action gate. The companion prototype implements conjugate posterior updates and an interval-based ALLOW, VERIFY, or BLOCK heuristic. It now also provides held-out empirical interval-coverage diagnostics, Wilson score intervals for the observed coverage proportion, interval-width summaries, and lower/upper miss counts. These are descriptive diagnostics, not evidence that the assumed posterior model is calibrated. No synthetic experiment sweep has yet been completed for this manuscript, and no sequential reinforcement-learning algorithm, calibrated operational risk model, or formal safety certificate is claimed.
 \end{abstract}
 \section{Motivation}
-Safe reinforcement learning treats constraints on learning and deployment as part of the problem, not merely as a reward penalty \cite{garcia2015safe,berkenkamp2017safe}. Continuous-control RL provides a broader optimization and control perspective \cite{recht2019tour}; the present companion implementation is narrower, demonstrating only a scalar uncertainty gate and not training a policy.
-An autonomous controller should not treat a point prediction as certainty. When predicted risk is close to a decision threshold, uncertainty can justify evidence gathering or human review rather than immediate action.
-\section{Scalar model}
-For a scalar latent hazard parameter with Gaussian prior $\theta\sim\mathcal{N}(\mu_0,\sigma_0^2)$ and observations with known Gaussian noise variance, the posterior remains Gaussian. The prototype implements the conjugate update and forms an interval using a configurable multiplier.
-\section{Decision rule}
-For an interval $[\ell,u]$ and threshold $\tau$, authorize only when $u\leq\tau$, block when $\ell>\tau$, and otherwise request verification. This is a decision heuristic; interval calibration and operational costs must be evaluated.
+Safe reinforcement learning treats constraints on learning and deployment as part of the problem, not merely as a reward penalty \cite{garcia2015safe,berkenkamp2017safe}. Continuous-control RL provides a broader optimization and control perspective \cite{recht2019tour}; the present implementation is narrower and does not train a policy. An autonomous controller should not treat a point prediction as certainty. When uncertainty overlaps a decision threshold, gathering evidence or requesting review may be preferable to immediate action.
+
+\section{Scalar posterior}
+For a scalar latent parameter $\theta$ with Gaussian prior $\theta\sim\mathcal{N}(\mu_0,\sigma_0^2)$ and observations with known Gaussian noise variance, the conjugate posterior remains Gaussian. The implementation updates the posterior and exposes its mean and variance. This assumes the likelihood and observation variance are correctly specified.
+
+\section{Interval gate}
+For an interval $[\ell,u]$ and threshold $\tau$, the gate allows only when $u\leq\tau$, blocks when $\ell>\tau$, and otherwise requests verification. This is a decision heuristic over an interval. Its meaning depends on the model assumptions and interval multiplier; it is not a safety certificate.
+
+\section{Coverage diagnostic}
+The companion implementation evaluates supplied held-out truths against posterior intervals and reports empirical coverage, mean interval width, counts below and above the interval, and a Wilson score interval for the coverage proportion. The Wilson interval quantifies binomial sampling uncertainty conditional on the supplied cases. It does not correct posterior misspecification, selection bias, dependence between observations, or distribution shift.
+
 \section{Research questions}
-How does uncertainty-aware gating compare with point-estimate thresholding? How sensitive is it to prior misspecification, observation noise, and distribution shift? What is the cost of verification relative to false authorization?
+How does interval gating compare with point-estimate thresholding and fixed-margin rules? How sensitive is it to prior misspecification and observation noise? Does observed held-out coverage track nominal interval coverage under declared distribution shifts? What is the operational cost of verification relative to false authorization?
+
 \section{Evaluation design}
-Use labelled synthetic hazard distributions and matched test cases. Compare point estimates, fixed-margin thresholds, and posterior intervals. Report false-allow, false-block, verification, coverage, calibration, and intervention rates across uncertainty regimes.
-\section{Results}
-No empirical safety or calibration results are claimed. Results must be generated from preregistered configurations and reported with uncertainty intervals.
+A complete study must freeze prior configurations, likelihood assumptions, observation-noise levels, thresholds, and held-out data generation before evaluation. Compare point estimates, fixed-margin thresholds, and posterior intervals on paired cases. Report false-allow, false-block, verification, empirical coverage, interval width, and decision cost. Use multiple independent seeds and retain all miss cases.
+
+\section{Results and evidence status}
+The posterior update, three-way gate, and descriptive interval-coverage utility are implemented. A preregistered synthetic evaluation sweep and empirical calibration results have not yet been produced; no empirical safety or calibration claim is made.
+
 \section{Limitations}
-The current model is scalar, assumes known observation variance, and does not represent sequential state transitions, policy learning, correlated observations, or adversarial dynamics. A credible interval is not a safety certificate.
+The model is scalar, assumes known observation variance, and does not represent sequential state transitions, policy learning, correlated observations, or adversarial dynamics. The coverage interval is conditional on the supplied evaluation cases and cannot validate the assumed Bayesian model. A credible interval is not a safety certificate.
+
 \section{Conclusion}
-Bayesian uncertainty can inform when to defer, but safe control requires calibrated models, robust evaluation, and system-level analysis beyond the present prototype.
+Uncertainty intervals can make abstention explicit, but defensible safety claims require calibrated models, appropriate baselines, robust evaluation, and system-level evidence beyond this scalar prototype.
+
 \begin{thebibliography}{9}
 \bibitem{garcia2015safe} J. García and F. Fernández. A Comprehensive Survey on Safe Reinforcement Learning. \textit{Journal of Machine Learning Research}, 16(42):1437--1480, 2015. \url{https://www.jmlr.org/papers/v16/garcia15a.html}.
 \bibitem{berkenkamp2017safe} F. Berkenkamp, M. Turchetta, A. P. Schoellig, and A. Krause. Safe Model-based Reinforcement Learning with Stability Guarantees. \textit{Advances in Neural Information Processing Systems}, 30, 2017. \url{https://arxiv.org/abs/1705.08551}.
