@@ -25,7 +25,7 @@
     "id": "scalar_prior_misspecification_coverage_v1",
     "status": "completed",
     "canonical_code_repository": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab",
-    "workflow_run": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/51772208282",
+    "workflow_run": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/51772459386",
     "artifact_name": "bayesian-interval-coverage-experiment",
     "seeds": 30,
     "cases_per_seed_per_prior": 200,
@@ -59,6 +59,23 @@
       "synthetic scalar model only",
       "no operational calibration",
       "no formal safety guarantee"
-    ]
+    ],
+    "false_allow_rates": {
+      "well_specified_broad": {
+        "count": 35,
+        "total": 6000,
+        "rate": 0.005833333333333334
+      },
+      "mildly_misspecified_broad": {
+        "count": 46,
+        "total": 6000,
+        "rate": 0.007666666666666666
+      },
+      "overconfident_misspecified": {
+        "count": 6000,
+        "total": 6000,
+        "rate": 1
+      }
+    }
   }
 }
