@@ -20,5 +20,45 @@
     "normal_normal_scalar_posterior_update",
     "interval_allow_verify_block_gate",
     "held_out_interval_coverage_wilson_diagnostic"
-  ]
+  ],
+  "supplementary_experiment": {
+    "id": "scalar_prior_misspecification_coverage_v1",
+    "status": "completed",
+    "canonical_code_repository": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab",
+    "workflow_run": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/51772208282",
+    "artifact_name": "bayesian-interval-coverage-experiment",
+    "seeds": 30,
+    "cases_per_seed_per_prior": 200,
+    "cases_per_prior": 6000,
+    "true_parameter": 0.5,
+    "observation_variance": 0.25,
+    "observations_per_case": 8,
+    "nominal_interval_coverage": 0.95,
+    "action_limit": 0.4,
+    "prior_configurations": {
+      "well_specified_broad": {
+        "mean": 0.5,
+        "variance": 1,
+        "empirical_coverage": 0.9555,
+        "mean_interval_width": 0.682384411346419
+      },
+      "mildly_misspecified_broad": {
+        "mean": -0.5,
+        "variance": 1,
+        "empirical_coverage": 0.9496666666666667,
+        "mean_interval_width": 0.682384411346419
+      },
+      "overconfident_misspecified": {
+        "mean": -1,
+        "variance": 0.02,
+        "empirical_coverage": 0,
+        "mean_interval_width": 0.43289158221341273
+      }
+    },
+    "limitations": [
+      "synthetic scalar model only",
+      "no operational calibration",
+      "no formal safety guarantee"
+    ]
+  }
 }
