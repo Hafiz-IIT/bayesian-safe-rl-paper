@@ -10,6 +10,6 @@ python demo.py
 python run_coverage_experiment.py
 ```
 
-The CI workflow runs the tests, demo and 30-seed prior-misspecification experiment. The archived JSON output is attached to [workflow run 51772459386](https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/51772459386) as `bayesian-interval-coverage-experiment`.
+The CI workflow runs the tests, demo, common-random-number prior-misspecification experiment and paired below/at/above-threshold sweep. The archived JSON outputs are attached to [workflow run 52156648950](https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52156648950).
 
 The experiment uses 6,000 cases per prior configuration and reports empirical coverage, Wilson intervals, interval width, miss direction and false-ALLOW rate. It is a synthetic scalar Normal–Normal diagnostic only; it does not establish operational calibration or safety.
