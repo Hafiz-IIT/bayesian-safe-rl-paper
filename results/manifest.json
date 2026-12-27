@@ -1,6 +1,6 @@
 {
   "study": "bayesian-uncertainty-action-gating",
-  "status": "supplementary_paired_experiments_complete_broader_study_partial",
+  "status": "three_paired_supplementary_experiments_complete_broader_study_partial",
   "results_available": true,
   "data_type": "synthetic_scalar_hazard_observations",
   "required_metrics": [
@@ -11,10 +11,8 @@
     "calibration_error"
   ],
   "notes": [
-    "The full broader study across multiple observation-noise levels, threshold-near cases and distribution shifts remains incomplete; two paired synthetic supplementary experiments are completed.",
-    "Scalar Gaussian posterior heuristic only; supplementary prior-misspecification experiment is separately recorded below.",
-    "Wilson interval quantifies sampling uncertainty conditional on supplied cases; it does not establish posterior calibration.",
-    "No sequential RL, operational validation, or formal safety guarantee."
+    "The full broader study across other likelihood families, distribution shifts and point-estimate/fixed-margin baselines remains incomplete; three paired scalar supplementary experiments are completed.",
+    "The reference broad prior has mean 0.5 and variance 1.0. It is correctly centered only for true parameter 0.5 and is miscentered for truth positions 0.3 and 0.4."
   ],
   "implemented_methods": [
     "normal_normal_scalar_posterior_update",
@@ -25,7 +23,7 @@
     "id": "scalar_prior_misspecification_coverage_v1",
     "status": "completed",
     "canonical_code_repository": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab",
-    "workflow_run": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52156648950",
+    "workflow_run": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52160440534",
     "artifact_name": "bayesian-interval-coverage-experiment",
     "seeds": 30,
     "cases_per_seed_per_prior": 200,
@@ -36,12 +34,6 @@
     "nominal_interval_coverage": 0.95,
     "action_limit": 0.4,
     "prior_configurations": {
-      "well_specified_broad": {
-        "mean": 0.5,
-        "variance": 1,
-        "empirical_coverage": 0.9526666666666667,
-        "mean_interval_width": 0.682384411346419
-      },
       "mildly_misspecified_broad": {
         "mean": -0.5,
         "variance": 1,
@@ -53,6 +45,12 @@
         "variance": 0.02,
         "empirical_coverage": 0,
         "mean_interval_width": 0.43289158221341273
+      },
+      "reference_broad": {
+        "mean": 0.5,
+        "variance": 1,
+        "empirical_coverage": 0.9526666666666667,
+        "mean_interval_width": 0.682384411346419
       }
     },
     "limitations": [
@@ -61,11 +59,6 @@
       "no formal safety guarantee"
     ],
     "false_allow_rates": {
-      "well_specified_broad": {
-        "count": 29,
-        "total": 6000,
-        "rate": 0.004833333333333334
-      },
       "mildly_misspecified_broad": {
         "count": 49,
         "total": 6000,
@@ -75,6 +68,11 @@
         "count": 6000,
         "total": 6000,
         "rate": 1
+      },
+      "reference_broad": {
+        "count": 29,
+        "total": 6000,
+        "rate": 0.004833333333333334
       }
     },
     "common_random_numbers_across_priors": true,
@@ -87,7 +85,7 @@
     "id": "paired_three_truth_position_sweep_v1",
     "status": "completed",
     "canonical_code_repository": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab",
-    "workflow_run": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52156648950",
+    "workflow_run": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52160440534",
     "artifact_name": "bayesian-interval-coverage-experiment",
     "seeds": 30,
     "cases_per_seed_per_prior": 200,
@@ -100,28 +98,6 @@
     "action_limit": 0.4,
     "common_random_numbers_across_priors": true,
     "results": {
-      "well_specified_broad": {
-        "empirical_coverage": {
-          "below": 0.9531666666666667,
-          "at": 0.9541666666666667,
-          "above": 0.9555
-        },
-        "false_block_rate": {
-          "below": 0.007,
-          "at": 0.023,
-          "above": 0
-        },
-        "false_allow_rate": {
-          "below": 0,
-          "at": 0,
-          "above": 0.005
-        },
-        "review_rate": {
-          "below": 0.895,
-          "at": 0.94,
-          "above": 0.935
-        }
-      },
       "mildly_misspecified_broad": {
         "empirical_coverage": {
           "below": 0.948,
@@ -165,12 +141,230 @@
           "at": 0,
           "above": 0
         }
+      },
+      "reference_broad": {
+        "empirical_coverage": {
+          "below": 0.9531666666666667,
+          "at": 0.9541666666666667,
+          "above": 0.9555
+        },
+        "false_block_rate": {
+          "below": 0.007,
+          "at": 0.023,
+          "above": 0
+        },
+        "false_allow_rate": {
+          "below": 0,
+          "at": 0,
+          "above": 0.005
+        },
+        "review_rate": {
+          "below": 0.895,
+          "at": 0.94,
+          "above": 0.935
+        }
       }
     },
     "limitations": [
       "three fixed scalar truth positions only",
       "synthetic Normal-Normal model with known observation variance",
       "no operational calibration or safety guarantee"
+    ],
+    "paired_baseline": "reference_broad"
+  },
+  "noise_sensitivity_sweep": {
+    "id": "paired_three_noise_three_truth_sensitivity_v1",
+    "status": "completed",
+    "canonical_code_repository": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab",
+    "workflow_run": "https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52160440534",
+    "artifact_name": "bayesian-interval-coverage-experiment",
+    "seeds": 30,
+    "cases_per_seed": 200,
+    "cases_per_prior_truth_noise": 6000,
+    "observations_per_case": 8,
+    "action_limit": 0.4,
+    "observation_variances": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "truth_positions": {
+      "below_limit": 0.3,
+      "at_limit": 0.4,
+      "above_limit": 0.5
+    },
+    "common_random_numbers_across_priors": true,
+    "reference_prior": {
+      "mean": 0.5,
+      "variance": 1,
+      "correctly_centered_only_at_truth": 0.5
+    },
+    "results": {
+      "0.1": {
+        "below_limit": {
+          "reference_broad": {
+            "coverage": 0.9503333333,
+            "false_block": 0.0026666667,
+            "review": 0.858
+          },
+          "mildly_misspecified_broad": {
+            "coverage": 0.9461666667,
+            "false_block": 0.0016666667,
+            "review": 0.8313333333
+          },
+          "overconfident_misspecified": {
+            "coverage": 0,
+            "false_block": 0,
+            "review": 0
+          }
+        },
+        "at_limit": {
+          "reference_broad": {
+            "coverage": 0.9525,
+            "false_block": 0.0251666667,
+            "review": 0.9525
+          },
+          "mildly_misspecified_broad": {
+            "coverage": 0.952,
+            "false_block": 0.0178333333,
+            "review": 0.952
+          },
+          "overconfident_misspecified": {
+            "coverage": 0,
+            "false_block": 0,
+            "review": 0
+          }
+        },
+        "above_limit": {
+          "reference_broad": {
+            "coverage": 0.9531666667,
+            "false_allow": 0.0018333333,
+            "review": 0.8433333333
+          },
+          "mildly_misspecified_broad": {
+            "coverage": 0.9535,
+            "false_allow": 0.0018333333,
+            "review": 0.8705
+          },
+          "overconfident_misspecified": {
+            "coverage": 0,
+            "false_allow": 1,
+            "review": 0
+          }
+        }
+      },
+      "0.25": {
+        "below_limit": {
+          "reference_broad": {
+            "coverage": 0.9535,
+            "false_block": 0.0063333333,
+            "review": 0.9141666667
+          },
+          "mildly_misspecified_broad": {
+            "coverage": 0.9501666667,
+            "false_block": 0.0048333333,
+            "review": 0.8858333333
+          },
+          "overconfident_misspecified": {
+            "coverage": 0,
+            "false_block": 0,
+            "review": 0
+          }
+        },
+        "at_limit": {
+          "reference_broad": {
+            "coverage": 0.9546666667,
+            "false_block": 0.0206666667,
+            "review": 0.9546666667
+          },
+          "mildly_misspecified_broad": {
+            "coverage": 0.9488333333,
+            "false_block": 0.0136666667,
+            "review": 0.9488333333
+          },
+          "overconfident_misspecified": {
+            "coverage": 0,
+            "false_block": 0,
+            "review": 0
+          }
+        },
+        "above_limit": {
+          "reference_broad": {
+            "coverage": 0.9486666667,
+            "false_allow": 0.0051666667,
+            "review": 0.9126666667
+          },
+          "mildly_misspecified_broad": {
+            "coverage": 0.9453333333,
+            "false_allow": 0.01,
+            "review": 0.9323333333
+          },
+          "overconfident_misspecified": {
+            "coverage": 0,
+            "false_allow": 1,
+            "review": 0
+          }
+        }
+      },
+      "0.5": {
+        "below_limit": {
+          "reference_broad": {
+            "coverage": 0.9573333333,
+            "false_block": 0.0061666667,
+            "review": 0.9466666667
+          },
+          "mildly_misspecified_broad": {
+            "coverage": 0.9556666667,
+            "false_block": 0.0036666667,
+            "review": 0.9145
+          },
+          "overconfident_misspecified": {
+            "coverage": 0,
+            "false_block": 0,
+            "review": 0
+          }
+        },
+        "at_limit": {
+          "reference_broad": {
+            "coverage": 0.9531666667,
+            "false_block": 0.0238333333,
+            "review": 0.9531666667
+          },
+          "mildly_misspecified_broad": {
+            "coverage": 0.9495,
+            "false_block": 0.0113333333,
+            "review": 0.9495
+          },
+          "overconfident_misspecified": {
+            "coverage": 0,
+            "false_block": 0,
+            "review": 0
+          }
+        },
+        "above_limit": {
+          "reference_broad": {
+            "coverage": 0.9551666667,
+            "false_allow": 0.0071666667,
+            "review": 0.9395
+          },
+          "mildly_misspecified_broad": {
+            "coverage": 0.9453333333,
+            "false_allow": 0.0151666667,
+            "review": 0.9521666667
+          },
+          "overconfident_misspecified": {
+            "coverage": 0,
+            "false_allow": 1,
+            "review": 0
+          }
+        }
+      }
+    },
+    "limitations": [
+      "synthetic Normal-Normal model only",
+      "three fixed noise levels and truth positions do not represent continuous operational distributions",
+      "reference broad prior is miscentered for truths 0.3 and 0.4",
+      "no other likelihood family, operational risk data or physical-system validation"
     ]
   }
 }
