@@ -8,7 +8,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-This work examines a scalar Normal--Normal posterior as an input to a conservative three-way action gate. The companion prototype implements conjugate posterior updates and an interval-based ALLOW, VERIFY, or BLOCK heuristic. It now also provides held-out empirical interval-coverage diagnostics, Wilson score intervals for the observed coverage proportion, interval-width summaries, and lower/upper miss counts. These are descriptive diagnostics, not evidence that the assumed posterior model is calibrated. A 30-seed synthetic prior-misspecification and false-ALLOW experiment has now been executed. It is a controlled scalar calibration diagnostic, not an operational risk validation. No sequential reinforcement-learning algorithm, calibrated operational risk model, or formal safety certificate is claimed.
+This work examines a scalar Normal--Normal posterior as an input to a conservative three-way action gate. The companion prototype implements conjugate posterior updates and an interval-based ALLOW, VERIFY, or BLOCK heuristic. A 30-seed prior-misspecification experiment uses common random numbers across priors; a paired threshold-position sweep evaluates true values below, at, and above the action limit. Broad priors achieve near-nominal empirical coverage in this declared scalar simulation, while an overconfident misspecified prior has zero coverage at all three truth positions and authorizes every above-threshold case. These are controlled synthetic diagnostics, not operational risk validation. No sequential reinforcement-learning algorithm, calibrated operational risk model, or formal safety certificate is claimed.
 \end{abstract}
 \section{Motivation}
 Safe reinforcement learning treats constraints on learning and deployment as part of the problem, not merely as a reward penalty \cite{garcia2015safe,berkenkamp2017safe}. Continuous-control RL provides a broader optimization and control perspective \cite{recht2019tour}; the present implementation is narrower and does not train a policy. An autonomous controller should not treat a point prediction as certainty. When uncertainty overlaps a decision threshold, gathering evidence or requesting review may be preferable to immediate action.
@@ -29,7 +29,7 @@ How does interval gating compare with point-estimate thresholding and fixed-marg
 A complete study must freeze prior configurations, likelihood assumptions, observation-noise levels, thresholds, and held-out data generation before evaluation. Compare point estimates, fixed-margin thresholds, and posterior intervals on paired cases. Report false-allow, false-block, verification, empirical coverage, interval width, and decision cost. Use multiple independent seeds and retain all miss cases.
 
 \section{Results and evidence status}
-The posterior update, three-way gate, and interval-coverage utility are implemented. A fixed 30-seed synthetic experiment evaluates 6,000 posterior intervals under each of three prior configurations. The correctly centered broad prior achieves 95.55% empirical coverage; a mildly misspecified broad prior achieves 94.97%; an overconfident misspecified prior achieves 0%. The latter's intervals all lie below the true parameter. These are empirical results under the declared Normal--Normal simulation, not operational calibration.
+The posterior update, three-way gate, and interval-coverage utility are implemented. The revised 30-seed prior experiment evaluates 6,000 posterior intervals per prior on identical observation draws. Coverage is 95.27% for the correctly centered broad prior, 94.85% for the mildly misspecified broad prior, and 0% for the overconfident misspecified prior. The latter's intervals all lie below the true parameter. These are empirical results under the declared Normal--Normal simulation, not operational calibration.
 
 \section{Synthetic prior-misspecification experiment}
 A fixed experiment uses 30 seeds and 200 independent posterior cases per seed and prior configuration, for 6,000 intervals per configuration. The true scalar parameter is $\theta=0.5$, observation variance is $0.25$, and each case contains eight Gaussian observations. The nominal interval multiplier is $z=1.96$. The action threshold is $\tau=0.4$, so the true parameter lies above the action limit. The prior configurations are a correctly centered broad prior $(\mu_0=0.5,\sigma_0^2=1)$, a mildly misspecified broad prior $(\mu_0=-0.5,\sigma_0^2=1)$, and an overconfident misspecified prior $(\mu_0=-1,\sigma_0^2=0.02)$.
@@ -40,8 +40,8 @@ A fixed experiment uses 30 seeds and 200 independent posterior cases per seed an
 \toprule
 Prior configuration & Coverage & Wilson 95\% interval & Mean width & False-ALLOW rate \\
 \midrule
-Correctly centered, broad & 0.9555 & [0.9500, 0.9604] & 0.6824 & 0.00583 \\
-Mildly misspecified, broad & 0.9497 & [0.9438, 0.9549] & 0.6824 & 0.00767 \\
+Correctly centered, broad & 0.9527 & [0.9470, 0.9578] & 0.6824 & 0.00483 \\
+Mildly misspecified, broad & 0.9485 & [0.9426, 0.9538] & 0.6824 & 0.00817 \\
 Overconfident, misspecified & 0.0000 & [0.0000, 0.00064] & 0.4329 & 1.00000 \\
 \bottomrule
 \end{tabular}
@@ -50,6 +50,38 @@ Overconfident, misspecified & 0.0000 & [0.0000, 0.00064] & 0.4329 & 1.00000 \\
 \end{table}
 
 The correctly centered and mildly misspecified broad priors attain empirical coverage close to the nominal 95\% level in this experiment. The overconfident misspecified prior covers none of the true values: all 6,000 true parameters lie above their posterior intervals. At the fixed action limit $\tau=0.4$, the true parameter $0.5$ is unsafe, yet this prior produces ALLOW on all 6,000 cases (false-ALLOW rate 1.0). The broad priors produce false-ALLOW rates of 0.00583 and 0.00767 in this same simulation. The narrower interval is therefore misleading rather than informative. The result is a concrete failure mode for uncertainty gates that trust a posterior interval without validating prior and likelihood assumptions. The Wilson interval quantifies sampling uncertainty conditional on the synthetic cases; it does not establish model validity or external calibration.
+
+
+\section{Paired threshold-position sweep}
+The supplementary threshold-position experiment extends the same 30-seed, 200-cases-per-seed design to three fixed truths: $\theta=0.3$ (below the action limit), $\theta=0.4$ (exactly at the limit), and $\theta=0.5$ (above the limit). For each truth and seed, a single observation batch is generated and reused unchanged across all three prior configurations. SHA-256 digests of the per-seed observation batches are included in the machine-readable output to make this paired design auditable. Each truth/prior combination contains 6,000 cases. The observation variance remains 0.25, eight observations are used per case, and the action limit is 0.4.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+True value & Prior & Coverage & False-ALLOW & False-BLOCK & VERIFY \\
+\midrule
+0.3 & Correct broad & 0.9532 & 0.0000 & 0.0070 & 0.8950 \\
+0.3 & Mild broad & 0.9480 & 0.0000 & 0.0040 & 0.8650 \\
+0.3 & Overconfident & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+\addlinespace
+0.4 & Correct broad & 0.9542 & 0.0000 & 0.0230 & 0.9400 \\
+0.4 & Mild broad & 0.9493 & 0.0000 & 0.0155 & 0.9400 \\
+0.4 & Overconfident & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+\addlinespace
+0.5 & Correct broad & 0.9555 & 0.0050 & 0.0000 & 0.9350 \\
+0.5 & Mild broad & 0.9540 & 0.0083 & 0.0000 & 0.9550 \\
+0.5 & Overconfident & 0.0000 & 1.0000 & 0.0000 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\caption{Paired 30-seed threshold-position sweep. Each row has 6,000 cases. Error rates and VERIFY rate are unconditional proportions of all cases in that row.}
+\label{tab:threshold-sweep}
+\end{table}
+
+The broad priors maintain empirical coverage between 94.8% and 95.5% across the three declared truth positions. The overconfident prior has zero coverage at every truth position and produces no VERIFY decisions. Below and at the threshold it ALLOWs all cases; above the threshold it false-ALLOWs all 6,000 cases. Thus, a low false-BLOCK rate by itself is not evidence of a well-calibrated or safe gate: it can be obtained by an overconfident posterior that never abstains.
+
+Relative to the correctly centered broad prior, the mildly misspecified prior's mean paired false-ALLOW-rate difference at the above-threshold truth is +0.00333, with a +0.02167 mean paired VERIFY-rate difference across seeds. The overconfident prior's corresponding false-ALLOW-rate difference is +0.995 and its VERIFY-rate difference is −0.91517. These are descriptive paired seed averages; the benchmark is not an operational risk estimate. The archived paired output is available at [CI run 52156648950](https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52156648950).
 
 \section{Limitations}
 The model is scalar, assumes known observation variance, and does not represent sequential state transitions, policy learning, correlated observations, or adversarial dynamics. The coverage interval is conditional on the supplied evaluation cases and cannot validate the assumed Bayesian model. A credible interval is not a safety certificate.
