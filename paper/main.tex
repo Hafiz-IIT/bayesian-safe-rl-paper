@@ -8,7 +8,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-This work examines a scalar Normal--Normal posterior as an input to a conservative three-way action gate. The companion prototype implements conjugate posterior updates and an interval-based ALLOW, VERIFY, or BLOCK heuristic. A 30-seed prior-misspecification experiment uses common random numbers across priors; a paired threshold-position sweep evaluates true values below, at, and above the action limit. Broad priors achieve near-nominal empirical coverage in this declared scalar simulation, while an overconfident misspecified prior has zero coverage at all three truth positions and authorizes every above-threshold case. These are controlled synthetic diagnostics, not operational risk validation. No sequential reinforcement-learning algorithm, calibrated operational risk model, or formal safety certificate is claimed.
+This work examines a scalar Normal--Normal posterior as an input to a conservative three-way action gate. The companion prototype implements conjugate posterior updates and an interval-based ALLOW, VERIFY, or BLOCK heuristic. A 30-seed prior-misspecification experiment uses common random numbers across priors; a paired threshold-position sweep evaluates true values below, at, and above the action limit; and a third paired sweep varies observation variance across 0.1, 0.25 and 0.5. The reference and mildly misspecified broad priors maintain 94.5--95.7\% empirical coverage across the tested truth/noise grid, while the overconfident misspecified prior has zero coverage and false-ALLOW on every above-threshold case at all three noise levels. These are controlled synthetic diagnostics, not operational risk validation. No sequential reinforcement-learning algorithm, calibrated operational risk model, or formal safety certificate is claimed.
 \end{abstract}
 \section{Motivation}
 Safe reinforcement learning treats constraints on learning and deployment as part of the problem, not merely as a reward penalty \cite{garcia2015safe,berkenkamp2017safe}. Continuous-control RL provides a broader optimization and control perspective \cite{recht2019tour}; the present implementation is narrower and does not train a policy. An autonomous controller should not treat a point prediction as certainty. When uncertainty overlaps a decision threshold, gathering evidence or requesting review may be preferable to immediate action.
@@ -82,6 +82,38 @@ True value & Prior & Coverage & False-ALLOW & False-BLOCK & VERIFY \\
 The reference broad prior (mean 0.5, variance 1.0) and the mildly misspecified broad prior maintain empirical coverage between 94.8% and 95.5% across the three declared truth positions. The reference prior is correctly centered only for the above-threshold truth 0.5; for truths 0.3 and 0.4 it is a broad, miscentered reference. The overconfident prior has zero coverage at every truth position and produces no VERIFY decisions. Below and at the threshold it ALLOWs all cases; above the threshold it false-ALLOWs all 6,000 cases. Thus, a low false-BLOCK rate by itself is not evidence of a well-calibrated or safe gate: it can be obtained by an overconfident posterior that never abstains.
 
 Relative to the reference broad prior, the mildly misspecified prior's mean paired false-ALLOW-rate difference at the above-threshold truth is +0.00333, with a +0.02167 mean paired VERIFY-rate difference across seeds. The overconfident prior's corresponding false-ALLOW-rate difference is +0.995 and its VERIFY-rate difference is -0.91517. These are descriptive paired seed averages; the benchmark is not an operational risk estimate. The archived paired output is available at [CI run 52156648950](https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52156648950).
+
+
+\section{Observation-noise sensitivity}
+A third paired experiment varies the known observation variance over $\{0.1,0.25,0.5\}$ while retaining the three truth positions $\theta\in\{0.3,0.4,0.5\}$, the action limit $\tau=0.4$, 30 seeds, 200 cases per seed and eight observations per case. For each variance/truth/seed combination, a single observation batch is reused across all prior configurations. Each row therefore contains 6,000 cases per prior, and the observation-batch SHA-256 digests are recorded in the archived output.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{crrrr}
+\toprule
+Observation variance & Prior & Coverage & False-ALLOW ($\theta=0.5$) & Mean interval width \\
+\midrule
+0.10 & Reference broad & 0.9532 & 0.0018 & 0.4356 \\
+0.10 & Mild broad & 0.9535 & 0.0018 & 0.4356 \\
+0.10 & Overconfident & 0.0000 & 1.0000 & 0.3438 \\
+\addlinespace
+0.25 & Reference broad & 0.9487 & 0.0052 & 0.6824 \\
+0.25 & Mild broad & 0.9453 & 0.0100 & 0.6824 \\
+0.25 & Overconfident & 0.0000 & 1.0000 & 0.4329 \\
+\addlinespace
+0.50 & Reference broad & 0.9552 & 0.0072 & 0.9507 \\
+0.50 & Mild broad & 0.9453 & 0.0152 & 0.9507 \\
+0.50 & Overconfident & 0.0000 & 1.0000 & 0.4825 \\
+\bottomrule
+\end{tabular}
+\caption{Noise sensitivity at the above-threshold truth $\theta=0.5$. Each row contains 6,000 cases. The reference broad prior is centered at 0.5; the mildly misspecified broad prior is centered at -0.5; the overconfident prior is centered at -1.0 with variance 0.02.}
+\label{tab:noise-sensitivity}
+\end{table}
+
+Across all nine truth/noise combinations, the reference and mildly misspecified broad priors achieved empirical coverage between 94.5\% and 95.7\%. For the below-threshold truth, false-BLOCK rates for the broad priors remained between 0.17\% and 0.63\%; at the threshold, they ranged from 1.13\% to 2.52\%. At the above-threshold truth, false-ALLOW rates increased with observation variance but remained at or below 1.52\% for the broad priors. The overconfident prior had zero coverage at every truth/noise combination and false-ALLOW rate 1.0 at every above-threshold noise level. Its narrow intervals therefore do not indicate reliable uncertainty.
+
+The reference broad prior is centered at 0.5 and is correctly centered only for the $\theta=0.5$ cases; at $\theta=0.3$ and $\theta=0.4$ it is a broad but miscentered reference. The experiment is a finite scalar sensitivity grid, not a continuous distribution-shift study or operational calibration result. Archived output: [CI run 52160440534](https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52160440534).
 
 \section{Limitations}
 The model is scalar, assumes known observation variance, and does not represent sequential state transitions, policy learning, correlated observations, or adversarial dynamics. The coverage interval is conditional on the supplied evaluation cases and cannot validate the assumed Bayesian model. A credible interval is not a safety certificate.
