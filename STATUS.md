@@ -1,5 +1,7 @@
 # Status
 
-The companion lab has executed a 30-seed synthetic Normal–Normal prior-misspecification experiment: 6,000 posterior cases per prior configuration. Empirical 95% interval coverage was 95.55% for the correctly centered broad prior, 94.97% for the mildly misspecified broad prior, and 0% for the overconfident misspecified prior. In the declared threshold setup, the overconfident prior produced false-ALLOW on all 6,000 cases.
+The companion lab has completed two 30-seed synthetic experiments:
+1. Prior-misspecification comparison at true value 0.5, with 6,000 cases per prior and common observation draws across prior configurations. Coverage: 95.27% (correct broad), 94.85% (mild broad), 0% (overconfident).
+2. Paired threshold-position sweep at true values 0.3, 0.4 and 0.5, with 6,000 cases per prior/truth combination. The broad priors maintain 94.8–95.5% coverage; the overconfident prior has 0% coverage at all three truth positions and false-ALLOW on all above-threshold cases.
 
-This is a scalar synthetic calibration failure-mode demonstration, not operational calibration or a safety certificate. A broader preregistered sweep across observation noise, threshold proximity and distribution shift remains unexecuted. No sequential RL algorithm or peer-reviewed publication is claimed.
+The paired results are archived in [CI run 52156648950](https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52156648950). This is a scalar synthetic calibration failure-mode demonstration, not operational calibration or a safety certificate. Multi-noise and distribution-shift sweeps and point-estimate/fixed-margin baselines remain outstanding. No sequential RL algorithm or peer-reviewed publication is claimed.
