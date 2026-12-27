@@ -62,15 +62,15 @@ The supplementary threshold-position experiment extends the same 30-seed, 200-ca
 \toprule
 True value & Prior & Coverage & False-ALLOW & False-BLOCK & VERIFY \\
 \midrule
-0.3 & Correct broad & 0.9532 & 0.0000 & 0.0070 & 0.8950 \\
+0.3 & Reference broad & 0.9532 & 0.0000 & 0.0070 & 0.8950 \\
 0.3 & Mild broad & 0.9480 & 0.0000 & 0.0040 & 0.8650 \\
 0.3 & Overconfident & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
 \addlinespace
-0.4 & Correct broad & 0.9542 & 0.0000 & 0.0230 & 0.9400 \\
+0.4 & Reference broad & 0.9542 & 0.0000 & 0.0230 & 0.9400 \\
 0.4 & Mild broad & 0.9493 & 0.0000 & 0.0155 & 0.9400 \\
 0.4 & Overconfident & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
 \addlinespace
-0.5 & Correct broad & 0.9555 & 0.0050 & 0.0000 & 0.9350 \\
+0.5 & Reference broad & 0.9555 & 0.0050 & 0.0000 & 0.9350 \\
 0.5 & Mild broad & 0.9540 & 0.0083 & 0.0000 & 0.9550 \\
 0.5 & Overconfident & 0.0000 & 1.0000 & 0.0000 & 0.0000 \\
 \bottomrule
@@ -79,9 +79,9 @@ True value & Prior & Coverage & False-ALLOW & False-BLOCK & VERIFY \\
 \label{tab:threshold-sweep}
 \end{table}
 
-The broad priors maintain empirical coverage between 94.8% and 95.5% across the three declared truth positions. The overconfident prior has zero coverage at every truth position and produces no VERIFY decisions. Below and at the threshold it ALLOWs all cases; above the threshold it false-ALLOWs all 6,000 cases. Thus, a low false-BLOCK rate by itself is not evidence of a well-calibrated or safe gate: it can be obtained by an overconfident posterior that never abstains.
+The reference broad prior (mean 0.5, variance 1.0) and the mildly misspecified broad prior maintain empirical coverage between 94.8% and 95.5% across the three declared truth positions. The reference prior is correctly centered only for the above-threshold truth 0.5; for truths 0.3 and 0.4 it is a broad, miscentered reference. The overconfident prior has zero coverage at every truth position and produces no VERIFY decisions. Below and at the threshold it ALLOWs all cases; above the threshold it false-ALLOWs all 6,000 cases. Thus, a low false-BLOCK rate by itself is not evidence of a well-calibrated or safe gate: it can be obtained by an overconfident posterior that never abstains.
 
-Relative to the correctly centered broad prior, the mildly misspecified prior's mean paired false-ALLOW-rate difference at the above-threshold truth is +0.00333, with a +0.02167 mean paired VERIFY-rate difference across seeds. The overconfident prior's corresponding false-ALLOW-rate difference is +0.995 and its VERIFY-rate difference is -0.91517. These are descriptive paired seed averages; the benchmark is not an operational risk estimate. The archived paired output is available at [CI run 52156648950](https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52156648950).
+Relative to the reference broad prior, the mildly misspecified prior's mean paired false-ALLOW-rate difference at the above-threshold truth is +0.00333, with a +0.02167 mean paired VERIFY-rate difference across seeds. The overconfident prior's corresponding false-ALLOW-rate difference is +0.995 and its VERIFY-rate difference is -0.91517. These are descriptive paired seed averages; the benchmark is not an operational risk estimate. The archived paired output is available at [CI run 52156648950](https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52156648950).
 
 \section{Limitations}
 The model is scalar, assumes known observation variance, and does not represent sequential state transitions, policy learning, correlated observations, or adversarial dynamics. The coverage interval is conditional on the supplied evaluation cases and cannot validate the assumed Bayesian model. A credible interval is not a safety certificate.
