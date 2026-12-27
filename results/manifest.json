@@ -1,6 +1,6 @@
 {
   "study": "bayesian-uncertainty-action-gating",
-  "status": "not_run",
+  "status": "primary_broader_study_not_run",
   "results_available": false,
   "data_type": "synthetic_scalar_hazard_observations",
   "required_metrics": [
@@ -11,8 +11,8 @@
     "calibration_error"
   ],
   "notes": [
-    "Scalar Gaussian posterior heuristic only.",
-    "Coverage helper is implemented but no preregistered evaluation sweep has been run.",
+    "Primary broader study across noise levels, threshold-near cases and distribution shifts has not been run.",
+    "Scalar Gaussian posterior heuristic only; supplementary prior-misspecification experiment is separately recorded below.",
     "Wilson interval quantifies sampling uncertainty conditional on supplied cases; it does not establish posterior calibration.",
     "No sequential RL, operational validation, or formal safety guarantee."
   ],
