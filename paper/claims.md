@@ -14,3 +14,6 @@
 | 30-seed prior-misspecification coverage experiment executed | Reproduced synthetic result | 6,000 cases per prior configuration; scalar Normal--Normal assumptions only |
 | Overconfident misspecified prior yields zero coverage and 100% false-ALLOW in this declared setup | Demonstrated in synthetic experiment | Not an estimate of operational false-safe prevalence |
 | Posterior intervals are calibrated for real operational risks | Not established | No real-world calibration dataset |
+| Prior comparisons reuse identical observation draws per seed | Demonstrated in experiment output | Paired synthetic design; SHA-256 digests included |
+| Three truth positions (below, at, above threshold) were evaluated | Reproduced synthetic result | Three fixed scalar truth values only |
+| Overconfident misspecified prior has zero coverage at all three truth positions and 100% false-ALLOW above threshold | Demonstrated in synthetic experiment | Not an estimate of operational false-safe prevalence |
