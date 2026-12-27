@@ -21,3 +21,12 @@ Report false-allow, false-block, verification, intervention, empirical coverage,
 
 ## Limitations
 This is a scalar Normal–Normal simulation with known observation variance. It does not implement sequential RL, operational risk calibration, or a formal safety certificate.
+
+
+## Completed observation-noise sensitivity sweep
+
+A third paired experiment evaluates observation variances 0.1, 0.25 and 0.5 at truths 0.3, 0.4 and 0.5. Each variance/truth/seed batch is shared across all three prior configurations. The design uses 30 seeds, 200 cases per seed and eight observations per case (6,000 cases per prior/truth/noise combination).
+
+Across all nine truth/noise combinations, the reference broad and mildly misspecified broad priors achieved 94.5–95.7% empirical coverage. At the above-threshold truth 0.5, false-ALLOW rates for reference/mild broad priors were 0.18%/0.18% at variance 0.1, 0.52%/1.00% at 0.25, and 0.72%/1.52% at 0.5. The overconfident prior had zero coverage at every truth/noise combination and false-ALLOW rate 100% at all above-threshold noise levels.
+
+The reference broad prior has mean 0.5 and variance 1.0; it is correctly centered only at truth 0.5 and is a miscentered broad reference at truths 0.3 and 0.4. Archived results: [CI run 52160440534](https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/52160440534).
