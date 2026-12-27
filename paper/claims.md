@@ -17,3 +17,5 @@
 | Prior comparisons reuse identical observation draws per seed | Demonstrated in experiment output | Paired synthetic design; SHA-256 digests included |
 | Three truth positions (below, at, above threshold) were evaluated | Reproduced synthetic result | Three fixed scalar truth values only |
 | Overconfident misspecified prior has zero coverage at all three truth positions and 100% false-ALLOW above threshold | Demonstrated in synthetic experiment | Not an estimate of operational false-safe prevalence |
+| Reference and mildly misspecified broad priors maintain 94.5–95.7% empirical coverage across the tested three-truth/three-noise grid | Reproduced synthetic result | Finite Normal-Normal grid only; reference prior is miscentered for truth 0.3 and 0.4 |
+| Overconfident misspecified prior has zero coverage across all nine truth/noise combinations and 100% false-ALLOW above threshold | Reproduced synthetic failure mode | Not an operational false-safe prevalence estimate |
