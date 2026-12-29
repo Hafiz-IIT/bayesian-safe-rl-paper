@@ -1,1 +1,1 @@
-Manuscript and experiment-protocol scaffold for Gaussian uncertainty-based action gating in scalar control.
+Executed synthetic scalar Normal–Normal uncertainty-gating study and research manuscript. Includes a three-way ALLOW/VERIFY/BLOCK interval rule, paired prior-misspecification, threshold-position and observation-noise experiments, and explicit calibration/safety limitations.
