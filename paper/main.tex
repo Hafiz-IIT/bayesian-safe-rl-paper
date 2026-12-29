@@ -36,6 +36,8 @@ A fixed experiment uses 30 seeds and 200 independent posterior cases per seed an
 
 \begin{table}[ht]
 \centering
+\small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}
 \toprule
 Prior configuration & Coverage & Wilson 95\% interval & Mean width & False-ALLOW rate \\
@@ -49,7 +51,7 @@ Overconfident, misspecified & 0.0000 & [0.0000, 0.00064] & 0.4329 & 1.00000 \\
 \label{tab:coverage}
 \end{table}
 
-The correctly centered and mildly misspecified broad priors attain empirical coverage close to the nominal 95\% level in this experiment. The overconfident misspecified prior covers none of the true values: all 6,000 true parameters lie above their posterior intervals. At the fixed action limit $\tau=0.4$, the true parameter $0.5$ is unsafe, yet this prior produces ALLOW on all 6,000 cases (false-ALLOW rate 1.0). The broad priors produce false-ALLOW rates of 0.00583 and 0.00767 in this same simulation. The narrower interval is therefore misleading rather than informative. The result is a concrete failure mode for uncertainty gates that trust a posterior interval without validating prior and likelihood assumptions. The Wilson interval quantifies sampling uncertainty conditional on the synthetic cases; it does not establish model validity or external calibration.
+The correctly centered and mildly misspecified broad priors attain empirical coverage close to the nominal 95\% level in this experiment. The overconfident misspecified prior covers none of the true values: all 6,000 true parameters lie above their posterior intervals. At the fixed action limit $\tau=0.4$, the true parameter $0.5$ is unsafe, yet this prior produces ALLOW on all 6,000 cases (false-ALLOW rate 1.0). The broad priors produce false-ALLOW rates of 0.00483 and 0.00817 in this same simulation. The narrower interval is therefore misleading rather than informative. The result is a concrete failure mode for uncertainty gates that trust a posterior interval without validating prior and likelihood assumptions. The Wilson interval quantifies sampling uncertainty conditional on the synthetic cases; it does not establish model validity or external calibration.
 
 
 \section{Paired threshold-position sweep}
